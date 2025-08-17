@@ -1,0 +1,23 @@
+[{
+  "_id": {
+    "$oid": "60929cd56ce96574b4508dbf"
+  },
+  "fullNameCustomer": {
+    "firstName": "Trần Hữu",
+    "lastName": "Hưng"
+  },
+  "dateOfBirth": "09/05/2004",
+  "identityCardNumber": "331858506",
+  "address": "Quận 12 - Hồ Chí Minh",
+  "phoneNumber": "0355509200",
+  "email": "huuhung9200@gmail.com",
+  "loginInformation": {
+    "userName": "admin",
+    "password": "admin",
+    "type": "Admin",
+    "roles": [
+      "All"
+    ]
+  },
+  "avatar": "/uploads/user-01.png"
+}]

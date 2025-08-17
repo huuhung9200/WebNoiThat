@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Phí vận chuyển" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Amado - Phí Vận Chuyển</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/public/img/core-img/favicon.ico" />
+
+  <!-- Core Style CSS -->
+  <link rel="stylesheet" type="text/css" href="/public/css/core-style.css" />
+  <link rel="stylesheet" type="text/css" href="/public/css/style.css" />
+
+  <!-- Custom Styles -->
+  <style>
+    .shipping-info-image {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .province-shipping {
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .province-shipping h3 {
+      color: #333;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #555;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e9ecef;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer_area .nav-link {
+      color: white !important;
+    }
+
+    .footer_area .nav-link:hover {
+      color: yellow !important;
+    }
+
+    .navbar-nav .nav-item {
+      margin-right: 40px; /* Add space between each li item */
+    }
+
+    .navbar-nav .nav-item .nav-link {
+      font-size: 16px; /* Makes the text larger */
+      color: white !important; /* Makes the text white */
+    }
+
+    .navbar-nav .nav-item .nav-link:hover {
+      color: #f8f9fa; /* Optional: make the text slightly lighter on hover */
+    }
+
+    .navbar-nav .nav-item .nav-link {
+      font-size: 16px; /* Makes the text larger */
+      color: white !important; /* Makes the text white */
+    }
+
+    .navbar-nav .nav-item .nav-link:hover {
+      color: yellow !important; /* Change text color to yellow on hover */
+    }
+
+    /* Style to ensure image is fully responsive and aligned */
+    .about-info img {
+      width: 100%; /* Make the image full width */
+      height: auto; /* Maintain the aspect ratio */
+      display: block; /* Ensures the image is a block element */
+      margin: 0 auto; /* Centers the image horizontally */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Main Content Wrapper Start -->
+  <div class="main-content-wrapper d-flex clearfix">
+    <!-- Header Area Start -->
+    <header class="header-area clearfix">
+      <div class="logo">
+        <a href="/"><img src="/public/img/core-img/logo.png" alt="Logo" /></a>
+      </div>
+      <!-- Navigation -->
+      <nav class="amado-nav">
+        <ul>
+          <li><a href="/">Trang chủ</a></li>
+          <li><a href="/product">Sản phẩm</a></li>
+          <li class="active"><a href="/shipping">Phí vận chuyển</a></li>
+          <li><a href="/support">Hỗ trợ</a></li>
+          <li><a href="/about">Về chúng tôi</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- Header Area End -->
+
+    <!-- Content Area Start -->
+    <div class="shipping-info section-padding-100">
+      <div class="container">
+        <div class="row">
+          <!-- Shipping Information Section -->
+          <div class="col-md-6">
+            <h2 class="mb-4">Thông tin phí vận chuyển</h2>
+            <p>
+              Phí vận chuyển sẽ được tính dựa trên khu vực giao hàng và trọng lượng sản phẩm.
+              Chúng tôi áp dụng các mức phí vận chuyển cố định cho các đơn hàng trong nước.
+            </p>
+            <p><strong>Các khu vực giao hàng:</strong></p>
+            <ul>
+              <li>Nội thành: miễn phí cho đơn hàng trên 500,000 VND</li>
+              <li>Ngoại thành: phí vận chuyển 30,000 VND</li>
+            </ul>
+            <p>Để biết thêm thông tin chi tiết, vui lòng liên hệ bộ phận chăm sóc khách hàng của chúng tôi.</p>
+          </div>
+
+          <!-- Shipping Calculator Section -->
+          <div class="col-md-6">
+            <div class="province-shipping">
+              <h3>Tính phí vận chuyển</h3>
+              <form id="shipping-calculator" class="form-container">
+                <div class="form-group">
+                  <label for="from-province">Tỉnh gửi:</label>
+                  <select id="from-province" class="form-control">
+                    <option value="Hanoi">Hà Nội</option>
+                    <option value="HCM">TP. Hồ Chí Minh</option>
+                    <option value="Danang">Đà Nẵng</option>
+                    <option value="Cantho">Cần Thơ</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="to-province">Tỉnh nhận:</label>
+                  <select id="to-province" class="form-control">
+                    <option value="Hanoi">Hà Nội</option>
+                    <option value="HCM">TP. Hồ Chí Minh</option>
+                    <option value="Danang">Đà Nẵng</option>
+                    <option value="Cantho">Cần Thơ</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="weight">Trọng lượng (kg):</label>
+                  <input type="number" id="weight" class="form-control" min="0.1" step="0.1" placeholder="Nhập trọng lượng" />
+                </div>
+                <button type="button" class="btn btn-primary btn-block" onclick="calculateShipping()">Tính phí</button>
+              </form>
+              <div id="result" class="result-box" style="display: none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Content Area End -->
+  </div>
+  <!-- Main Content Wrapper End -->
+
+  <!-- Footer Area Start -->
+  <footer class="footer_area clearfix">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-4">
+          <div class="footer-logo mr-50">
+            <a href="/"><img src="/public/img/core-img/logo2.png" alt="Logo" /></a>
+          </div>
+          <p class="copywrite">
+            Copyright &copy;
+            <script>document.write(new Date().getFullYear());</script> All rights reserved
+          </p>
+        </div>
+        <div class="col-12 col-lg-8">
+          <nav class="navbar navbar-expand-lg justify-content-end">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item"><a class="nav-link" href="/">Trang chủ</a></li>
+              <li class="nav-item"><a class="nav-link" href="/product">Sản phẩm</a></li>
+              <li class="nav-item"><a class="nav-link" href="/shipping">Phí vận chuyển</a></li>
+              <li class="nav-item"><a class="nav-link" href="/support">Hỗ trợ</a></li>
+              <li class="nav-item active"><a class="nav-link" href="/about">Về chúng tôi</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Footer Area End -->
+
+  <!-- JavaScript -->
+  <script>
+    const distanceMatrix = {
+      Hanoi: { HCM: 1500, Danang: 700, Cantho: 1700 },
+      HCM: { Hanoi: 1500, Danang: 900, Cantho: 200 },
+      Danang: { Hanoi: 700, HCM: 900, Cantho: 1100 },
+      Cantho: { Hanoi: 1700, HCM: 200, Danang: 1100 },
+    };
+
+    function calculateShipping() {
+      const from = document.getElementById('from-province').value;
+      const to = document.getElementById('to-province').value;
+      const weight = parseFloat(document.getElementById('weight').value);
+      const fee = 30000 + distanceMatrix[from][to] * 1200;
+      document.getElementById('result').innerHTML = `Phí vận chuyển: ${fee} VND`;
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+
+</html>
